@@ -1,0 +1,34 @@
+
+DOCUMENT: Student Academic Support Guidelines
+SOURCE: Demonstration knowledge base
+TYPE: General academic support guidance
+
+TOPIC 1: LOW ATTENDANCE
+Students with consistently low attendance may benefit from faculty mentoring, identification of attendance barriers, academic planning and periodic attendance reviews. Any attendance-related action must follow the institution's verified regulations.
+
+TOPIC 2: LOW ACADEMIC PERFORMANCE
+Students experiencing low internal marks should receive topic-wise academic assessment, clarification of difficult concepts, remedial learning opportunities and regular progress reviews.
+
+TOPIC 3: BACKLOG MANAGEMENT
+Students with multiple backlogs may benefit from subject prioritization, a structured study timetable, faculty guidance, additional practice sessions and periodic assessments.
+
+TOPIC 4: LOW LMS ACTIVITY
+Reduced learning management system activity may indicate difficulty engaging with online learning resources. Faculty can review participation, identify access or motivation barriers and suggest suitable learning support.
+
+TOPIC 5: MULTIPLE ACADEMIC WARNING INDICATORS
+When attendance, CGPA, internal marks and assignment performance are simultaneously weak, a coordinated support approach may be useful. The faculty mentor should review the student's circumstances before deciding on an intervention.
+
+TOPIC 6: STUDENT MENTORING
+Mentoring should involve supportive conversations, identification of academic difficulties, achievable goals and scheduled follow-ups. Student privacy and dignity must be maintained.
+
+TOPIC 7: COUNSELING SUPPORT
+Students experiencing personal, emotional or wellbeing difficulties should be offered access to qualified institutional counseling services. AI-generated recommendations must not replace professional counseling.
+
+TOPIC 8: PROGRESS MONITORING
+Progress should be reviewed using updated attendance, internal marks, CGPA, assignment completion and faculty feedback. Support plans should be adjusted according to the student's progress.
+
+TOPIC 9: FACULTY DECISION SUPPORT
+AI-generated risk classifications and recommendations are advisory. Faculty must verify the information and make decisions after considering the student's individual circumstances.
+
+TOPIC 10: PERSONALIZED INTERVENTION
+A student support plan should identify the observed academic concerns, relevant support actions, responsible faculty member, expected review date and measurable progress indicators.
