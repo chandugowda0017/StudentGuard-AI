@@ -1,73 +1,86 @@
 
+import os
 import requests
+import streamlit as st
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5:3b"
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MODEL = "llama-3.3-70b-versatile"
+
+
+def get_groq_api_key():
+    try:
+        return st.secrets["GROQ_API_KEY"]
+    except Exception:
+        return os.getenv("GROQ_API_KEY")
 
 
 def run_intervention_agent(student, risk_result, rag_result):
 
-    evidence = "\n\n".join(
-        f"Source: {doc['source']}\n{doc['text']}"
-        for doc in rag_result["retrieved_docs"]
-    )
+    api_key = get_groq_api_key()
+
+    if not api_key:
+        raise ValueError("Groq API key is not configured.")
 
     prompt = f"""
-You are Agent 3, the Student Support Planning Agent.
+    You are Agent 3: StudentGuard AI Intelligent
+    Intervention Planner.
 
-STUDENT:
-{student.get('student_id', 'Unknown')}
+    STUDENT ACADEMIC INFORMATION:
+    {student}
 
-RISK LEVEL:
-{risk_result['risk_level']}
+    AGENT 1 RISK ANALYSIS:
+    Risk level: {risk_result['risk_level']}
+    Model-estimated dropout probability:
+    {risk_result['dropout_probability']}%
 
-MODEL SCORE:
-{risk_result['dropout_probability']}%
+    AGENT 2 RAG SUPPORT ANALYSIS:
+    {rag_result['answer']}
 
-RAG RECOMMENDATIONS:
-{rag_result['answer']}
+    YOUR TASK:
 
-RETRIEVED EVIDENCE:
-{evidence}
+    Create a structured and personalized student
+    intervention plan.
 
-Create a practical faculty support plan.
+    Include:
 
-Return these sections:
+    1. Priority academic concern.
+    2. Three specific intervention actions.
+    3. Faculty responsibility for each action.
+    4. Suggested follow-up schedule.
+    5. Measurable success indicators.
 
-1. PRIORITY:
-Identify the most important academic concern.
+    RULES:
+    - Follow Agent 1's exact risk category.
+    - Use Agent 2's retrieved recommendations.
+    - Do not invent academic information.
+    - Do not invent institutional policies.
+    - Present targets as suggestions, not official rules.
+    - Require faculty approval before implementation.
+    - Keep the plan clear and practical.
 
-2. ACTION PLAN:
-Give three specific support actions.
-
-3. FACULTY RESPONSIBILITY:
-Explain what the faculty mentor should do.
-
-4. FOLLOW-UP:
-Suggest a reasonable review timeline.
-
-5. SUCCESS INDICATORS:
-Mention measurable indicators such as attendance,
-internal marks, CGPA or assignment completion.
-
-RULES:
-- Use the supplied student information and evidence.
-- Do not invent college policies.
-- Do not guarantee dropout prevention.
-- Faculty must approve every intervention.
-- Do not invent student circumstances.
-"""
+    Use headings and bullet points.
+    """
 
     response = requests.post(
-        OLLAMA_URL,
+        GROQ_URL,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        },
         json={
             "model": MODEL,
-            "prompt": prompt,
-            "stream": False
+            "messages": [
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            "temperature": 0.3,
+            "max_tokens": 1800
         },
-        timeout=180
+        timeout=120
     )
 
     response.raise_for_status()
 
-    return response.json()["response"]
+    return response.json()["choices"][0]["message"]["content"]
