@@ -6,7 +6,7 @@ import streamlit as st
 from multi_agent.vector_store import search_knowledge
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 
 
 def get_groq_api_key():
