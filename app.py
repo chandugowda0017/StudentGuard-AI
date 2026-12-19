@@ -935,7 +935,7 @@ elif page == "Multi-Agent Intelligence":
                 ):
                     st.markdown(
                         f"**Evidence {index} — {doc['source']} "
-                        f"(chunk {doc['chunk']})**"
+                        f"(chunk {doc['text']})**"
                     )
                     st.write(doc["text"])
                     st.divider()
